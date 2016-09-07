@@ -1,5 +1,9 @@
 = Welcome to the Varnish wiki! =
 
+![](http://wiki.tuxunix.com/images/c/c4/VarnishInfo.jpg])
+
+
+[image:http://wiki.tuxunix.com/images/c/c4/VarnishInfo.jpg]
 === Source ===
 https://www.varnish-cache.org
 
