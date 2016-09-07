@@ -1,8 +1,11 @@
-**Welcome to the Varnish wiki!**
+= Welcome to the Varnish wiki! =
 
 === Source ===
 https://www.varnish-cache.org
+
 http://ayeba.fr/2011/07/comprendre-et-configurer-un-cache-varnish/
+
+http://wiki.tuxunix.com/index.php/Introduction_Varnish
 
 === Utilisation ===
 Varnish est :
@@ -25,6 +28,7 @@ Toute la configuration se fait ensuite dans un fichier, dans un langage proprié
 * '''vcl_miss''' : étape intermédiaire où l’on ne trouve pas le contenu demandé dans le cache
 * '''vcl_deliver''' : étape intermédiaire où l’on va renvoyer côté client le contenu remonté du cache
 * '''vcl_error''' : étape intermédiaire où une erreur est survenue
+
 === Installation Varnish 4.0 (for RHEL 7) ===
 <pre> 
 yum install epel-release
@@ -32,3 +36,52 @@ rpm --nosignature -i https://repo.varnish-cache.org/redhat/varnish-4.0.el6.rpm
 yum install varnish 
 </pre>
 
+=== Exemple de configuration simple : /etc/varnish/default.vcl ===
+* '''Configuration par défaut'''
+<pre>
+backend www {
+.host = "127.0.0.1";
+.port = "8001";
+}
+
+sub vcl_recv {
+return(lookup);
+}
+
+sub vcl_fetch {
+return(deliver);
+}
+</pre>
+* '''Changer l'adresse du serveur applicatif qui héberge le site web'''
+<pre>
+backend default {
+    .host = "www.varnish-cache.org";
+    .port = "80";
+}
+</pre>
+=== Commande d'administration Varnish ===
+{|class="datatable" width="100%"
+!Commande!!Description
+|-
+|service varnish start|| Demarrage de Varnish
+|-
+|service varnish stop|| Arrêt de varnish
+|-
+|service varnish reload|| Rechargement de varnish
+|-
+|service varnish status|| Statut de varnish
+|-
+|VarnishTop|| Outils qui permet d'afficher des statistiques, représentant les évènements de trace les plus récurrents par ordre d'importance
+|-
+|VarnishStat|| Statistique sur le nombre de requêtes, le nombre de requêtes envoyées depuis le cache, le nombre de requêtes envoyées au backend, etc...
+|-
+|VarnishLog|| Accès aux logs détaillé de Varnish.
+|-
+|VarnishHist|| Affiche un histogramme temps réel (en secondes) qui indique le temps mis par Varnish pour desservir le contenu, qu'il provienne du cache ou non.
+|-
+|varnishlog -w /var/log/varnish.log|| Redirige les logs vers un fichier
+|-
+|varnishlog -r /var/log/varnish.log -c -m 'RxURL:^/$'|| Affiche les logs des requêtes uniquement
+|-
+|varnishlog -c -m TxStatus:503|| Afficher les erreurs 503
+|}
