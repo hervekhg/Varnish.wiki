@@ -7,6 +7,8 @@ http://ayeba.fr/2011/07/comprendre-et-configurer-un-cache-varnish/
 
 http://wiki.tuxunix.com/index.php/Introduction_Varnish
 
+http://zzz.rezo.net/Installer-Varnish.html
+
 http://wiki.tuxunix.com/images/c/c4/VarnishInfo.jpg
 
 === Utilisation ===
