@@ -29,14 +29,14 @@ Toute la configuration se fait ensuite dans un fichier, dans un langage proprié
 * '''vcl_deliver''' : étape intermédiaire où l’on va renvoyer côté client le contenu remonté du cache
 * '''vcl_error''' : étape intermédiaire où une erreur est survenue
 
-=== Installation Varnish 4.0 (for RHEL 7) ===
+== Installation Varnish 4.0 (for RHEL 7) ==
 <pre> 
 yum install epel-release
 rpm --nosignature -i https://repo.varnish-cache.org/redhat/varnish-4.0.el6.rpm
 yum install varnish 
 </pre>
 
-=== Exemple de configuration simple : /etc/varnish/default.vcl ===
+== Exemple de configuration simple : /etc/varnish/default.vcl ==
 * '''Configuration par défaut'''
 <pre>
 backend www {
@@ -59,7 +59,7 @@ backend default {
     .port = "80";
 }
 </pre>
-=== Commande d'administration Varnish ===
+== Commande d'administration Varnish ==
 {|class="datatable" width="100%"
 !Commande!!Description
 |-
